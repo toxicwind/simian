@@ -1,5 +1,5 @@
 /**
- * simian — Chaos Monkey for the estate.
+ * simian — Chaos Monkey for the Pens.
  *
  * Netflix chaos-monkey doctrine, Bun-first: randomly terminate targets
  * (pitchfork daemons, processes, or arbitrary named resources) to force
@@ -12,7 +12,7 @@
  *      rationale) that is the evidence, never a "passed/failed" summary.
  *
  * Primitives are pure decision functions (injectable RNG + target list → kill
- * decisions) so the core is trivially testable; the CLI wires the estate's
+ * decisions) so the core is trivially testable; the CLI wires the Pens's
  * real target surfaces (pitchfork daemons, /proc processes, named resources).
  */
 
@@ -43,7 +43,7 @@ export interface ChaosMonkeyConfig {
 }
 
 export interface Target {
-	/** Stable id, e.g. daemon name "estate/gateway" or pid string. */
+	/** Stable id, e.g. daemon name "Pens/gateway" or pid string. */
 	id: string;
 	/** Kill signal; 9 = hard (SIGKILL), 15 = graceful (SIGTERM). */
 	signal: 9 | 15;

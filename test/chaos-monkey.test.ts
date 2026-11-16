@@ -6,7 +6,7 @@ const rand = mulberry32(SEED);
 const pick = <T,>(arr: readonly T[]): T => arr[Math.floor(rand() * arr.length)]!;
 
 const DAEMON_POOL = [
-	"estate/gateway", "estate/native-notebook", "estate/qdrant", "estate/maestro",
+	"Pens/gateway", "Pens/native-notebook", "Pens/qdrant", "Pens/maestro",
 	"geode/rhodochrosite", "geode/keypool", "geode/shield", "olympus/keryx",
 	"barn/weave", "barn/secretsmith", "ranch/squawk", "ranch/roundup",
 ];
@@ -18,7 +18,7 @@ describe("GENERATIVE: chaos monkey invariants (random configs)", () => {
 		const cfg: ChaosMonkeyConfig = {
 			probability: 0.2 + rand() * 0.3, // 0.2..0.5 — below the 0.5 blast-radius ceiling
 			hardKillChance: rand(),
-			protect: ["estate/"], // never kill the control plane
+			protect: ["Pens/"], // never kill the control plane
 			window: null, // no window guard in the pure pass (CLI enforces)
 		};
 		const targets = [...DAEMON_POOL].sort(() => rand() - 0.5).slice(0, 4 + Math.floor(rand() * 6));
@@ -28,12 +28,12 @@ describe("GENERATIVE: chaos monkey invariants (random configs)", () => {
 			// Invariant 1: every decision is sane
 			expect(report.killed.every(k => k.target.signal === 9 || k.target.signal === 15)).toBe(true);
 			// Invariant 2: protect list never killed
-			expect(report.killed.every(k => !k.target.id.startsWith("estate/"))).toBe(true);
+			expect(report.killed.every(k => !k.target.id.startsWith("Pens/"))).toBe(true);
 			// Invariant 3: every killed/survived target was actually considered
 			for (const k of report.killed) expect(report.considered).toContain(k.target.id);
 			for (const s of report.survived) expect(report.considered).toContain(s);
 			// Invariant 4: killed ⊆ considered-minus-protected
-			const killable = targets.filter(t => !t.startsWith("estate/"));
+			const killable = targets.filter(t => !t.startsWith("Pens/"));
 			expect(report.killed.length).toBeLessThanOrEqual(killable.length);
 			// Invariant 5: killed count plausibility — with p ≤ 0.5 and ≤ 10
 			// targets, never more than 5 killed in one pass
