@@ -7,7 +7,7 @@ const pick = <T,>(arr: readonly T[]): T => arr[Math.floor(rand() * arr.length)]!
 
 const DAEMON_POOL = [
 	"Pens/gateway", "Pens/native-notebook", "Pens/qdrant", "Pens/maestro",
-	"geode/rhodochrosite", "geode/keypool", "geode/shield", "olympus/keryx",
+	"geode/mimetite", "geode/keypool", "geode/shield", "olympus/keryx",
 	"barn/weave", "barn/secretsmith", "ranch/squawk", "ranch/roundup",
 ];
 
